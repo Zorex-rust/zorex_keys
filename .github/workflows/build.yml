@@ -1,0 +1,14 @@
+name: Build EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: mkdir dist && copy target\release\zorex_keys.exe dist\zorex.exe && copy target\release\keygen.exe dist\keygen.exe && copy keys.json dist\keys.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zorex-exe
+          path: dist/
